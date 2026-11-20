@@ -25,6 +25,7 @@
 
 #include "../inc/GPIO.h"
 
+
 // Constant definitions for the built-in red LED
 const uint8_t RED_LED_OFF           =   0x00;
 const uint8_t RED_LED_ON            =   0x01;
@@ -107,6 +108,7 @@ void PMOD_8LD_Init(void)
     P9->SEL1 &= ~0xFF;
     P9->DIR |= 0xFF;
     P9->OUT &= ~0xFF;
+
 }
 
 uint8_t PMOD_8LD_Output(uint8_t led_value)
@@ -121,6 +123,8 @@ void PMOD_SWT_Init(void)
     P10->SEL0 &= ~0xF;
     P10->SEL1 &= ~0xF;
     P10->DIR &= ~0xF;
+    P10->REN |= 0x0F;
+    P10->OUT &= ~0x0F;
 }
 
 uint8_t Get_PMOD_SWT_Status(void)
@@ -220,3 +224,5 @@ void Chassis_Board_LEDs_Init()
     P8->DIR |= 0xE1;
     P8->OUT &= ~0xE1;
 }
+
+

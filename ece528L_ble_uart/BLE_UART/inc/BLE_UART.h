@@ -33,6 +33,36 @@
 #include "msp.h"
 #include "Clock.h"
 
+/**
+ * @brief Specifies the size of the buffer used for the BLE UART module
+ */
+#define BLE_UART_BUFFER_SIZE 128
+
+/**
+ * @brief Carriage return character
+ */
+#define CR   0x0D
+/**
+ * @brief Line feed character
+ */
+#define LF   0x0A
+/**
+ * @brief Back space character
+ */
+#define BS   0x08
+/**
+ * @brief escape character
+ */
+#define ESC  0x1B
+/**
+ * @brief space character
+ */
+#define SP   0x20
+/**
+ * @brief delete character
+ */
+#define DEL  0x7F
+
 void BLE_UART_Init();
 
 uint8_t BLE_UART_InChar();
@@ -41,10 +71,27 @@ void BLE_UART_OutChar(uint8_t data);
 
 int BLE_UART_InString(char *buffer_pointer, uint16_t buffer_size);
 
+int BLE_UART_InPacket(char *buffer_pointer, uint16_t buffer_size)
+
 void BLE_UART_OutString(char *pt);
 
 uint8_t Check_BLE_UART_Data(char BLE_UART_Data_Buffer[], char *data_string);
 
 void BLE_UART_Reset();
+
+/**
+ * @brief Transmits one UART byte selected by the PMOD SWT switch status.
+ *
+ *  - SW1 only (0x01) -> 0xAA
+ *  - SW2 only (0x02) -> 0x10
+ *  - SW3 only (0x04) -> 0xF0
+ *  - SW4 only (0x08) -> 0x0F
+ *  - Any other combination -> 0x00
+ *
+ * @param switch_status The 4-bit switch status returned by Get_PMOD_SWT_Status.
+ *
+ * @return None
+ */
+void Uart_trans_swt(uint8_t switch_status);
 
 #endif /* INC_BLE_UART_H_ */
