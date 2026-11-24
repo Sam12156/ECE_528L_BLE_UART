@@ -166,7 +166,6 @@ int BLE_UART_InString(char *buffer_pointer, uint16_t buffer_size)
 
 int BLE_UART_InPacket(char *buffer_pointer)
 {
-    char character;
 
     char character = BLE_UART_InChar();
 
@@ -209,8 +208,7 @@ uint8_t Check_BLE_UART_Data(char BLE_UART_Data_Buffer[], char *data_string)
     }
 }
 
-uint8_t Check_BLE_UART_Data(char BLE_UART_Data_Buffer[], char *data_string)
-{
+
 
 void BLE_UART_Reset()
 {

@@ -134,13 +134,38 @@ int main(void)
 /////////////////////////////////////////////////////////
 //        uint8_t test_bytes[4] = {0xAA, 0x55, 0xFF, 0x00};
 //
+//        int A = 100;
+//        int B = 500;
+//
 //        while (1)
 //        {
-//            for (int i = 0; i < 4; i++)
+//            for (int i = 0; i < A; i++)
 //            {
-//                BLE_UART_OutChar(test_bytes[i]);
-//                Clock_Delay1ms(500);
+//                BLE_UART_OutChar(test_bytes[0]);
+//                Clock_Delay1ms(100);
 //            }
+//            Clock_Delay1ms(B);
+//
+//            for (int i = 0; i < A; i++)
+//            {
+//                BLE_UART_OutChar(test_bytes[1]);
+//                Clock_Delay1ms(100);
+//            }
+//            Clock_Delay1ms(B);
+//
+//            for (int i = 0; i < A; i++)
+//            {
+//                BLE_UART_OutChar(test_bytes[2]);
+//                Clock_Delay1ms(100);
+//            }
+//            Clock_Delay1ms(B);
+//
+//            for (int i = 0; i < A; i++)
+//            {
+//                BLE_UART_OutChar(test_bytes[3]);
+//                Clock_Delay1ms(100);
+//            }
+//            Clock_Delay1ms(B);
 //        }
 //////////////////////////////////////////////////////////
 
@@ -148,7 +173,7 @@ int main(void)
 //        Uart_trans_swt(switch_status);
 //        Clock_Delay1ms(100);
 //////////////////////////////////////////////////////////
-
+//
         BLE_UART_InPacket(BLE_UART_Buffer);
         printf("Button: %c  State: %c\n", BLE_UART_Buffer[2], BLE_UART_Buffer[3]);  // debug
         Decode_Controller_Packet(BLE_UART_Buffer);

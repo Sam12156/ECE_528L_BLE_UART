@@ -39,6 +39,11 @@
 #define BLE_UART_BUFFER_SIZE 128
 
 /**
+ * @brief Size of a Bluefruit controller button packet: '!', 'B', button, state, checksum
+ */
+#define BLE_PACKET_SIZE 5
+
+/**
  * @brief Carriage return character
  */
 #define CR   0x0D
@@ -71,7 +76,7 @@ void BLE_UART_OutChar(uint8_t data);
 
 int BLE_UART_InString(char *buffer_pointer, uint16_t buffer_size);
 
-int BLE_UART_InPacket(char *buffer_pointer, uint16_t buffer_size)
+int BLE_UART_InPacket(char *buffer_pointer);
 
 void BLE_UART_OutString(char *pt);
 
