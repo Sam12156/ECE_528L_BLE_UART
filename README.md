@@ -62,16 +62,16 @@ Each capture is labeled with the start bit, data bits (D0 - D7, sent LSB first),
 | `0x00` | 0000_0000 | 104µs |
 
 #### 0xAA
-![UART frame for 0xAA](images/part_a_0xAA.png)
+![UART frame for 0xAA](images/part_a_0xAA.JPG)
 
 #### 0x55
-![UART frame for 0x55](images/part_a_0x55.png)
+![UART frame for 0x55](images/part_a_0x55.JPG)
 
 #### 0xFF
-![UART frame for 0xFF](images/part_a_0xFF.png)
+![UART frame for 0xFF](images/part_a_0xFF.JPG)
 
 #### 0x00
-![UART frame for 0x00](images/part_a_0x00.png)
+![UART frame for 0x00](images/part_a_0x00.JPG)
 
 ### Task 6.1 Part B - Switch-selected transmission
 Reads the PMOD SWT every 100 ms and transmits one byte:
@@ -85,19 +85,19 @@ Reads the PMOD SWT every 100 ms and transmits one byte:
 | Any other combination | `0x00` |
 
 #### SW1 - 0xAA
-![UART frame for SW1 (0xAA)](images/part_b_sw1_0xAA.png)
+![UART frame for SW1 (0xAA)](images/part_b_sw1_0xAA.JPG)
 
 #### SW2 - 0x10
-![UART frame for SW2 (0x10)](images/part_b_sw2_0x10.png)
+![UART frame for SW2 (0x10)](images/part_b_sw2_0x10.JPG)
 
 #### SW3 - 0xF0
-![UART frame for SW3 (0xF0)](images/part_b_sw3_0xF0.png)
+![UART frame for SW3 (0xF0)](images/part_b_sw3_0xF0.JPG)
 
 #### SW4 - 0x0F
-![UART frame for SW4 (0x0F)](images/part_b_sw4_0x0F.png)
+![UART frame for SW4 (0x0F)](images/part_b_sw4_0x0F.JPG)
 
 #### Other combination - 0x00
-![UART frame for other switch combination (0x00)](images/part_b_other_0x00.png)
+![UART frame for other switch combination (0x00)](images/part_b_other_0x00.JPG)
 
 ### Task 6.2 - Arrow button motor control
 
